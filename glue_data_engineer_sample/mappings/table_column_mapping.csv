@@ -1,0 +1,17 @@
+source_system,source_table,source_column,target_layer,target_table,target_column,transformation,notes
+CRM,customers,customer_id,silver,customer_orders,customer_id,cast string,Primary key
+CRM,customers,customer_name,silver,customer_orders,customer_name,trim,N/A
+CRM,customers,email,silver,customer_orders,email,lower(trim()),Normalization
+CRM,customers,country,silver,customer_orders,country,upper(trim()),Normalization
+CRM,customers,updated_at,silver,customer_orders,updated_at,cast timestamp,Used for dedupe
+OMS,orders,order_id,silver,customer_orders,order_id,cast string,Primary key
+OMS,orders,customer_id,silver,customer_orders,customer_id,cast string,Join key
+OMS,orders,order_date,silver,customer_orders,order_date,cast date,Partition helper
+OMS,orders,order_amount,silver,customer_orders,order_amount,cast double,Metric input
+OMS,orders,status,silver,customer_orders,status,upper(trim()),Normalization
+OMS,orders,updated_at,silver,customer_orders,updated_at,cast timestamp,Used for dedupe
+silver,customer_orders,order_date,gold,daily_order_metrics,order_date,group by,Aggregation grain
+silver,customer_orders,country,gold,daily_order_metrics,country,group by,Aggregation grain
+silver,customer_orders,order_id,gold,daily_order_metrics,order_count,count distinct,Metric
+silver,customer_orders,order_amount,gold,daily_order_metrics,total_revenue,sum,Metric
+silver,customer_orders,order_amount,gold,daily_order_metrics,avg_order_value,avg,Metric

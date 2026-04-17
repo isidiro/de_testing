@@ -1,0 +1,8 @@
+environment: prod
+aws_region: ap-south-1
+source_bucket: sample-raw-prod
+landing_prefix: landing
+curated_prefix: curated
+glue_database: analytics_prod
+job_bookmark_option: job-bookmark-enable
+log_level: INFO
